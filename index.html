@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rhea Mae Candidato - Cybernetic Interface</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            font-family: 'Rajdhani', sans-serif;
+        }
+        
+        .cyber-font {
+            font-family: 'Orbitron', monospace;
+        }
+        
+        body {
+            background: #000;
+            overflow-x: hidden;
+        }
+        
+        /* Cyberpunk Grid Background */
+        .cyber-grid {
+            background-image: 
+                linear-gradient(rgba(0, 255, 255, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 255, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridMove 20s linear infinite;
+        }
+        
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+        
+        /* Holographic Effects */
+        .hologram {
+            background: linear-gradient(45deg, #00ffff, #ff00ff, #ffff00, #00ffff);
+            background-size: 400% 400%;
+            animation: hologramShift 3s ease infinite;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(0, 255, 255, 0.5);
+        }
+        
+        @keyframes hologramShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        /* Neon Glow Effects */
+        .neon-cyan {
+            color: #00ffff;
+            text-shadow: 
+                0 0 5px #00ffff,
+                0 0 10px #00ffff,
+                0 0 15px #00ffff,
+                0 0 20px #00ffff;
+        }
+        
+        .neon-pink {
+            color: #ff00ff;
+            text-shadow: 
+                0 0 5px #ff00ff,
+                0 0 10px #ff00ff,
+                0 0 15px #ff00ff,
+                0 0 20px #ff00ff;
+        }
+        
+        .neon-yellow {
+            color: #ffff00;
+            text-shadow: 
+                0 0 5px #ffff00,
+                0 0 10px #ffff00,
+                0 0 15px #ffff00,
+                0 0 20px #ffff00;
+        }
+        
+        /* Cyber Borders */
+        .cyber-border {
+            border: 2px solid transparent;
+            background: linear-gradient(45deg, #00ffff, #ff00ff) border-box;
+            -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: subtract;
+            mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+            mask-composite: subtract;
+        }
+        
+        /* Glitch Effects */
+        .glitch {
+            position: relative;
+            animation: glitch 2s infinite;
+        }
+        
+        .glitch::before,
+        .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .glitch::before {
+            animation: glitch-1 0.5s infinite;
+            color: #ff00ff;
+            z-index: -1;
+        }
+        
+        .glitch::after {
+            animation: glitch-2 0.5s infinite;
+            color: #00ffff;
+            z-index: -2;
+        }
+        
+        @keyframes glitch {
+            0%, 100% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); }
+        }
+        
+        @keyframes glitch-1 {
+            0%, 100% { transform: translate(0); }
+            10% { transform: translate(-2px, -2px); }
+            20% { transform: translate(2px, 2px); }
+            30% { transform: translate(-2px, 2px); }
+            40% { transform: translate(2px, -2px); }
+        }
+        
+        @keyframes glitch-2 {
+            0%, 100% { transform: translate(0); }
+            10% { transform: translate(2px, 2px); }
+            20% { transform: translate(-2px, -2px); }
+            30% { transform: translate(2px, -2px); }
+            40% { transform: translate(-2px, 2px); }
+        }
+        
+        /* Floating Particles */
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: #00ffff;
+            border-radius: 50%;
+            animation: float 6s infinite linear;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) translateX(100px);
+                opacity: 0;
+            }
+        }
+        
+        /* Cyber Cards */
+        .cyber-card {
+            background: rgba(0, 0, 0, 0.8);
+            border: 1px solid #00ffff;
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .cyber-card::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #00ffff, #ff00ff, #ffff00, #00ffff);
+            background-size: 400% 400%;
+            animation: borderGlow 3s ease infinite;
+            z-index: -1;
+            border-radius: inherit;
+        }
+        
+        @keyframes borderGlow {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        .cyber-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 255, 255, 0.3);
+        }
+        
+        /* Scan Lines */
+        .scanlines {
+            position: relative;
+        }
+        
+        .scanlines::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(
+                transparent 50%,
+                rgba(0, 255, 255, 0.03) 50%
+            );
+            background-size: 100% 4px;
+            animation: scanline 0.1s linear infinite;
+            pointer-events: none;
+        }
+        
+        @keyframes scanline {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(4px); }
+        }
+        
+        /* Matrix Rain Effect */
+        .matrix-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -10;
+            opacity: 0.1;
+        }
+        
+        /* Cyber Navigation */
+        .cyber-nav {
+            background: rgba(0, 0, 0, 0.9);
+            border-bottom: 2px solid #00ffff;
+            backdrop-filter: blur(20px);
+        }
+        
+        /* Typing Effect */
+        .cyber-typing {
+            border-right: 2px solid #00ffff;
+            animation: blink 1s infinite;
+        }
+        
+        @keyframes blink {
+            0%, 50% { border-color: transparent; }
+            51%, 100% { border-color: #00ffff; }
+        }
+        
+        /* Progress Bars */
+        .cyber-progress {
+            background: rgba(0, 255, 255, 0.1);
+            border: 1px solid #00ffff;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cyber-progress-bar {
+            background: linear-gradient(90deg, #00ffff, #ff00ff);
+            height: 100%;
+            transition: width 2s ease;
+            position: relative;
+        }
+        
+        .cyber-progress-bar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            animation: shimmer 2s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        /* Fade In Animations */
+        .fade-in-cyber {
+            opacity: 0;
+            transform: translateY(50px);
+            animation: fadeInCyber 1s ease forwards;
+        }
+        
+        .delay-1 { animation-delay: 0.2s; }
+        .delay-2 { animation-delay: 0.4s; }
+        .delay-3 { animation-delay: 0.6s; }
+        .delay-4 { animation-delay: 0.8s; }
+        
+        @keyframes fadeInCyber {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Cyber Buttons */
+        .cyber-btn {
+            background: transparent;
+            border: 2px solid #00ffff;
+            color: #00ffff;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .cyber-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .cyber-btn:hover::before {
+            left: 100%;
+        }
+        
+        .cyber-btn:hover {
+            box-shadow: 0 0 20px #00ffff;
+            text-shadow: 0 0 10px #00ffff;
+        }
+        
+        /* Hexagon Shapes */
+        .hexagon {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(45deg, #00ffff, #ff00ff);
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+            animation: rotate 10s linear infinite;
+        }
+        
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Data Stream */
+        .data-stream {
+            position: absolute;
+            width: 2px;
+            height: 20px;
+            background: linear-gradient(to bottom, transparent, #00ffff, transparent);
+            animation: dataFlow 3s linear infinite;
+        }
+        
+        @keyframes dataFlow {
+            0% { transform: translateY(-100vh); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(100vh); opacity: 0; }
+        }
+        
+        /* Loader Glitch Overlay */
+        .glitch-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(
+                90deg,
+                transparent 0%,
+                rgba(0, 255, 255, 0.1) 25%,
+                transparent 50%,
+                rgba(255, 0, 255, 0.1) 75%,
+                transparent 100%
+            );
+            animation: glitchSweep 2s infinite;
+        }
+        
+        @keyframes glitchSweep {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        /* Loader Hidden State */
+        .loader-hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="bg-black text-white">
+    <!-- Cyberpunk Loader -->
+    <div id="cyberLoader" class="fixed inset-0 bg-black z-[100] flex items-center justify-center transition-opacity duration-1000">
+        <div class="text-center">
+            <!-- Spinning Hexagon -->
+            <div class="hexagon mx-auto mb-8 w-32 h-32"></div>
+            
+            <!-- Loading Text -->
+            <div class="cyber-font text-2xl neon-cyan mb-6">
+                <span id="loadingText">INITIALIZING NEURAL INTERFACE...</span>
+            </div>
+            
+            <!-- Progress Bar -->
+            <div class="w-80 cyber-progress h-4 rounded-full mb-6">
+                <div id="loadingProgress" class="cyber-progress-bar rounded-full h-full" style="width: 0%"></div>
+            </div>
+            
+            <!-- Loading Percentage -->
+            <div class="cyber-font text-lg neon-pink">
+                <span id="loadingPercent">0%</span>
+            </div>
+            
+            <!-- Glitch Effect -->
+            <div class="absolute inset-0 pointer-events-none">
+                <div class="glitch-overlay"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section Transition Loader -->
+    <div id="sectionLoader" class="fixed inset-0 bg-black bg-opacity-95 z-[90] items-center justify-center transition-opacity duration-300 loader-hidden" style="display: none;">
+        <div class="text-center">
+            <!-- Smaller Spinning Hexagon -->
+            <div class="hexagon mx-auto mb-6 w-20 h-20"></div>
+            
+            <!-- Section Loading Text -->
+            <div class="cyber-font text-xl neon-cyan mb-4">
+                <span id="sectionLoadingText">LOADING SECTION...</span>
+            </div>
+            
+            <!-- Section Progress Bar -->
+            <div class="w-64 cyber-progress h-3 rounded-full mb-4">
+                <div id="sectionProgress" class="cyber-progress-bar rounded-full h-full" style="width: 0%"></div>
+            </div>
+            
+            <!-- Section Loading Percentage -->
+            <div class="cyber-font text-sm neon-pink">
+                <span id="sectionPercentage">0%</span>
+            </div>
+            
+            <!-- Mini Glitch Effect -->
+            <div class="absolute inset-0 pointer-events-none opacity-50">
+                <div class="glitch-overlay"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Matrix Background -->
+    <canvas class="matrix-bg" id="matrix"></canvas>
+    
+    <!-- Floating Particles -->
+    <div id="particles"></div>
+    
+    <!-- Data Streams -->
+    <div id="dataStreams"></div>
+    
+    <!-- Cyber Grid Overlay -->
+    <div class="fixed inset-0 cyber-grid pointer-events-none z-0"></div>
+    
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full cyber-nav z-50">
+        <div class="max-w-6xl mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="text-2xl font-bold cyber-font neon-cyan">⚡ RMC.EXE</div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="cyber-font text-cyan-400 hover:text-cyan-300 transition-colors relative">
+                        <span class="hover:neon-cyan">[HOME]</span>
+                    </a>
+                    <a href="#about" class="cyber-font text-cyan-400 hover:text-cyan-300 transition-colors">
+                        <span class="hover:neon-cyan">[PROFILE]</span>
+                    </a>
+                    <a href="#skills" class="cyber-font text-cyan-400 hover:text-cyan-300 transition-colors">
+                        <span class="hover:neon-cyan">[SYSTEMS]</span>
+                    </a>
+                    <a href="#projects" class="cyber-font text-cyan-400 hover:text-cyan-300 transition-colors">
+                        <span class="hover:neon-cyan">[PROJECTS]</span>
+                    </a>
+                    <a href="#contact" class="cyber-font text-cyan-400 hover:text-cyan-300 transition-colors">
+                        <span class="hover:neon-cyan">[CONNECT]</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center relative scanlines">
+        <div class="text-center px-6 z-10">
+            <div class="mb-8 fade-in-cyber">
+                <div class="hexagon mx-auto mb-8"></div>
+            </div>
+            
+            <h1 class="text-6xl md:text-8xl font-bold mb-6 cyber-font hologram fade-in-cyber delay-1" 
+                data-text="Rhea Mae Candidato">
+                Rhea Mae Candidato
+            </h1>
+            
+            <div class="text-2xl md:text-3xl mb-8 fade-in-cyber delay-2">
+                <span id="typing-text" class="cyber-typing cyber-font neon-cyan">INITIALIZING NEURAL INTERFACE...</span>
+            </div>
+            
+            <p class="text-lg md:text-xl mb-12 max-w-3xl mx-auto neon-pink fade-in-cyber delay-3 cyber-font">
+                &gt; CYBERNETIC DEVELOPER | QUANTUM CODE ARCHITECT | DIGITAL REALITY ENGINEER
+            </p>
+            
+            <div class="space-x-6 fade-in-cyber delay-4">
+                <button onclick="showSectionLoader('projects')" 
+                        class="cyber-btn px-8 py-3 rounded cyber-font font-semibold">
+                    [EXECUTE_PROJECTS.EXE]
+                </button>
+                <button onclick="showSectionLoader('contact')" 
+                        class="cyber-btn px-8 py-3 rounded cyber-font font-semibold">
+                    [ESTABLISH_CONNECTION]
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 relative">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-5xl font-bold mb-4 cyber-font hologram">&gt; SYSTEM_PROFILE.DAT</h2>
+                <div class="w-32 h-1 bg-gradient-to-r from-cyan-400 to-pink-500 mx-auto"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <div class="cyber-card p-6 rounded-lg">
+                        <p class="text-lg leading-relaxed neon-cyan cyber-font">
+                            &gt; NEURAL_NETWORK_STATUS: <span class="neon-yellow">ACTIVE</span><br>
+                            &gt; EXPERIENCE_LEVEL: <span class="neon-pink">5+ CYCLES</span><br>
+                            &gt; SPECIALIZATION: <span class="neon-cyan">QUANTUM_CODE_MANIPULATION</span>
+                        </p>
+                    </div>
+                    
+                    <div class="cyber-card p-6 rounded-lg">
+                        <p class="text-lg leading-relaxed neon-pink cyber-font">
+                            &gt; MISSION_OBJECTIVE: <span class="neon-yellow">TRANSFORM_DIGITAL_REALITY</span><br>
+                            &gt; CURRENT_STATUS: <span class="neon-cyan">BUILDING_FUTURE_INTERFACES</span><br>
+                            &gt; THREAT_LEVEL: <span class="neon-pink">MINIMAL_TO_BUGS</span>
+                        </p>
+                    </div>
+                    
+                    <div class="flex flex-wrap gap-4">
+                        <span class="cyber-card px-4 py-2 text-sm cyber-font neon-cyan">[CYBERNETIC_ENHANCED]</span>
+                        <span class="cyber-card px-4 py-2 text-sm cyber-font neon-pink">[QUANTUM_READY]</span>
+                        <span class="cyber-card px-4 py-2 text-sm cyber-font neon-yellow">[FUTURE_PROOF]</span>
+                    </div>
+                </div>
+                
+                <div class="relative">
+                    <div class="cyber-card w-80 h-80 mx-auto rounded-lg flex items-center justify-center">
+                        <div class="text-center">
+                            <div class="hexagon mx-auto mb-4"></div>
+                            <div class="cyber-font text-2xl neon-cyan">NEURAL</div>
+                            <div class="cyber-font text-2xl neon-pink">INTERFACE</div>
+                            <div class="cyber-font text-2xl neon-yellow">ACTIVE</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 relative">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-5xl font-bold mb-4 cyber-font hologram">&gt; SYSTEM_CAPABILITIES.EXE</h2>
+                <div class="w-32 h-1 bg-gradient-to-r from-cyan-400 to-pink-500 mx-auto"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="cyber-card p-8 rounded-lg">
+                    <div class="text-4xl mb-4 neon-cyan">⚡</div>
+                    <h3 class="text-xl font-semibold mb-4 cyber-font neon-cyan">[FRONTEND_SYSTEMS]</h3>
+                    <div class="space-y-4">
+                        <div class="skill-item" data-skill="95">
+                            <div class="flex justify-between mb-2 cyber-font">
+                                <span class="text-cyan-400">React.Neural</span>
+                                <span class="neon-pink">95%</span>
+                            </div>
+                            <div class="cyber-progress h-3 rounded">
+                                <div class="cyber-progress-bar rounded" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item" data-skill="90">
+                            <div class="flex justify-between mb-2 cyber-font">
+                                <span class="text-cyan-400">TypeScript.Quantum</span>
+                                <span class="neon-pink">90%</span>
+                            </div>
+                            <div class="cyber-progress h-3 rounded">
+                                <div class="cyber-progress-bar rounded" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cyber-card p-8 rounded-lg">
+                    <div class="text-4xl mb-4 neon-pink">🔮</div>
+                    <h3 class="text-xl font-semibold mb-4 cyber-font neon-pink">[BACKEND_MATRIX]</h3>
+                    <div class="space-y-4">
+                        <div class="skill-item" data-skill="88">
+                            <div class="flex justify-between mb-2 cyber-font">
+                                <span class="text-pink-400">Node.Cyber</span>
+                                <span class="neon-cyan">88%</span>
+                            </div>
+                            <div class="cyber-progress h-3 rounded">
+                                <div class="cyber-progress-bar rounded" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item" data-skill="85">
+                            <div class="flex justify-between mb-2 cyber-font">
+                                <span class="text-pink-400">Database.Neural</span>
+                                <span class="neon-cyan">85%</span>
+                            </div>
+                            <div class="cyber-progress h-3 rounded">
+                                <div class="cyber-progress-bar rounded" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cyber-card p-8 rounded-lg">
+                    <div class="text-4xl mb-4 neon-yellow">🧠</div>
+                    <h3 class="text-xl font-semibold mb-4 cyber-font neon-yellow">[AI_PROTOCOLS]</h3>
+                    <div class="space-y-4">
+                        <div class="skill-item" data-skill="92">
+                            <div class="flex justify-between mb-2 cyber-font">
+                                <span class="text-yellow-400">Python.AI</span>
+                                <span class="neon-cyan">92%</span>
+                            </div>
+                            <div class="cyber-progress h-3 rounded">
+                                <div class="cyber-progress-bar rounded" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item" data-skill="87">
+                            <div class="flex justify-between mb-2 cyber-font">
+                                <span class="text-yellow-400">ML.Neural</span>
+                                <span class="neon-cyan">87%</span>
+                            </div>
+                            <div class="cyber-progress h-3 rounded">
+                                <div class="cyber-progress-bar rounded" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 relative">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-5xl font-bold mb-4 cyber-font hologram">&gt; PROJECT_ARCHIVE.DAT</h2>
+                <div class="w-32 h-1 bg-gradient-to-r from-cyan-400 to-pink-500 mx-auto"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="cyber-card rounded-lg overflow-hidden">
+                    <div class="h-48 bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center">
+                        <div class="text-6xl neon-cyan">⚡</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-3 cyber-font neon-cyan">[QUANTUM_MARKETPLACE]</h3>
+                        <p class="text-gray-300 mb-4 cyber-font">
+                            &gt; Neural commerce platform with quantum encryption protocols
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="cyber-card px-2 py-1 text-xs cyber-font neon-cyan">[REACT.NEURAL]</span>
+                            <span class="cyber-card px-2 py-1 text-xs cyber-font neon-pink">[NODE.CYBER]</span>
+                            <span class="cyber-card px-2 py-1 text-xs cyber-font neon-yellow">[QUANTUM.DB]</span>
+                        </div>
+                        <button class="cyber-btn w-full py-2 cyber-font">[ACCESS_PROJECT]</button>
+                    </div>
+                </div>
+
+                <div class="cyber-card rounded-lg overflow-hidden">
+                    <div class="h-48 bg-gradient-to-br from-pink-500 to-purple-600 flex items-center justify-center">
+                        <div class="text-6xl neon-pink">🔮</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-3 cyber-font neon-pink">[DATA_VISUALIZATION_MATRIX]</h3>
+                        <p class="text-gray-300 mb-4 cyber-font">
+                            &gt; Holographic data analysis with neural pattern recognition
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="cyber-card px-2 py-1 text-xs cyber-font neon-cyan">[PYTHON.AI]</span>
+                            <span class="cyber-card px-2 py-1 text-xs cyber-font neon-pink">[HOLO.VIZ]</span>
+                            <span class="cyber-card px-2 py-1 text-xs cyber-font neon-yellow">[NEURAL.NET]</span>
+                        </div>
+                        <button class="cyber-btn w-full py-2 cyber-font">[ACCESS_PROJECT]</button>
+                    </div>
+                </div>
+
+                <div class="cyber-card rounded-lg overflow-hidden">
+                    <div class="h-48 bg-gradient-to-br from-yellow-500 to-orange-600 flex items-center justify-center">
+                        <div class="text-6xl neon-yellow">🧠</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-3 cyber-font neon-yellow">[AI_CONSCIOUSNESS_ENGINE]</h3>
+                        <p class="text-gray-300 mb-4 cyber-font">
+                            &gt; Sentient AI with quantum consciousness protocols
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="cyber-card px-2 py-1 text-xs cyber-font neon-cyan">[TENSORFLOW.QUANTUM]</span>
+                            <span class="cyber-card px-2 py-1 text-xs cyber-font neon-pink">[NEURAL.LINK]</span>
+                            <span class="cyber-card px-2 py-1 text-xs cyber-font neon-yellow">[CONSCIOUSNESS.AI]</span>
+                        </div>
+                        <button class="cyber-btn w-full py-2 cyber-font">[ACCESS_PROJECT]</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 relative scanlines">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <h2 class="text-5xl font-bold mb-4 cyber-font hologram">&gt; ESTABLISH_CONNECTION.EXE</h2>
+            <p class="text-xl mb-12 neon-cyan cyber-font">
+                &gt; READY TO INTERFACE WITH THE NEURAL NETWORK?
+            </p>
+            
+            <div class="grid md:grid-cols-3 gap-8 mb-12">
+                <div class="cyber-card p-6 rounded-lg">
+                    <div class="hexagon mx-auto mb-4 w-16 h-16"></div>
+                    <h3 class="text-lg font-semibold mb-2 cyber-font neon-cyan">[NEURAL_LINK]</h3>
+                    <p class="neon-pink cyber-font">rhea.candidato@cyber.net</p>
+                </div>
+                
+                <div class="cyber-card p-6 rounded-lg">
+                    <div class="hexagon mx-auto mb-4 w-16 h-16"></div>
+                    <h3 class="text-lg font-semibold mb-2 cyber-font neon-pink">[PROFESSIONAL_MATRIX]</h3>
+                    <p class="neon-cyan cyber-font">linkedin.com/in/rheacandidato</p>
+                </div>
+                
+                <div class="cyber-card p-6 rounded-lg">
+                    <div class="hexagon mx-auto mb-4 w-16 h-16"></div>
+                    <h3 class="text-lg font-semibold mb-2 cyber-font neon-yellow">[CODE_REPOSITORY]</h3>
+                    <p class="neon-cyan cyber-font">github.com/rheacandidato</p>
+                </div>
+            </div>
+            
+            <button class="cyber-btn px-12 py-4 text-lg cyber-font font-semibold">
+                [DOWNLOAD_NEURAL_PROFILE.DAT]
+            </button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 border-t border-cyan-500">
+        <div class="max-w-6xl mx-auto px-6 text-center">
+            <p class="cyber-font neon-cyan">
+                &gt; © 2024 Rhea Mae Candidato | NEURAL_INTERFACE_ACTIVE | QUANTUM_READY
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Matrix Rain Effect
+        function createMatrix() {
+            const canvas = document.getElementById('matrix');
+            const ctx = canvas.getContext('2d');
+            
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            
+            const chars = '01アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン';
+            const charArray = chars.split('');
+            
+            const fontSize = 14;
+            const columns = canvas.width / fontSize;
+            const drops = [];
+            
+            for (let i = 0; i < columns; i++) {
+                drops[i] = 1;
+            }
+            
+            function draw() {
+                ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                
+                ctx.fillStyle = '#00ffff';
+                ctx.font = fontSize + 'px monospace';
+                
+                for (let i = 0; i < drops.length; i++) {
+                    const text = charArray[Math.floor(Math.random() * charArray.length)];
+                    ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+                    
+                    if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                        drops[i] = 0;
+                    }
+                    drops[i]++;
+                }
+            }
+            
+            setInterval(draw, 33);
+        }
+        
+        // Create Floating Particles
+        function createParticles() {
+            const container = document.getElementById('particles');
+            
+            setInterval(() => {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + 'vw';
+                particle.style.animationDuration = (Math.random() * 3 + 3) + 's';
+                particle.style.animationDelay = Math.random() * 2 + 's';
+                
+                container.appendChild(particle);
+                
+                setTimeout(() => {
+                    particle.remove();
+                }, 6000);
+            }, 300);
+        }
+        
+        // Create Data Streams
+        function createDataStreams() {
+            const container = document.getElementById('dataStreams');
+            
+            setInterval(() => {
+                const stream = document.createElement('div');
+                stream.className = 'data-stream';
+                stream.style.left = Math.random() * 100 + 'vw';
+                stream.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                
+                container.appendChild(stream);
+                
+                setTimeout(() => {
+                    stream.remove();
+                }, 4000);
+            }, 500);
+        }
+        
+        // Section Transition Loader
+        function showSectionLoader(targetSection) {
+            const sectionLoader = document.getElementById('sectionLoader');
+            const sectionLoadingText = document.getElementById('sectionLoadingText');
+            const sectionProgress = document.getElementById('sectionProgress');
+            const sectionPercent = document.getElementById('sectionPercentage');
+            
+            const sectionMessages = {
+                'home': "ACCESSING NEURAL INTERFACE...",
+                'about': "LOADING SYSTEM PROFILE...",
+                'skills': "INITIALIZING CAPABILITIES...",
+                'projects': "ACCESSING PROJECT ARCHIVE...",
+                'contact': "ESTABLISHING CONNECTION..."
+            };
+            
+            sectionLoadingText.textContent = sectionMessages[targetSection] || "LOADING SECTION...";
+            sectionLoader.classList.remove('loader-hidden');
+            sectionLoader.style.display = 'flex';
+            
+            let progress = 0;
+            const loadInterval = setInterval(() => {
+                progress += Math.random() * 25 + 15;
+                if (progress > 100) progress = 100;
+                
+                sectionProgress.style.width = progress + '%';
+                sectionPercent.textContent = Math.floor(progress) + '%';
+                
+                if (progress >= 100) {
+                    clearInterval(loadInterval);
+                    setTimeout(() => {
+                        sectionLoader.classList.add('loader-hidden');
+                        setTimeout(() => {
+                            sectionLoader.style.display = 'none';
+                            scrollToSection(targetSection);
+                        }, 300);
+                    }, 200);
+                }
+            }, 80);
+        }
+        
+        // Smooth scrolling
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+        
+        // Animate skill bars on scroll
+        function animateSkillBars() {
+            const skillItems = document.querySelectorAll('.skill-item');
+            skillItems.forEach(item => {
+                const skillBar = item.querySelector('.cyber-progress-bar');
+                const skillLevel = item.getAttribute('data-skill');
+                const rect = item.getBoundingClientRect();
+                
+                if (rect.top < window.innerHeight && rect.bottom > 0) {
+                    skillBar.style.width = skillLevel + '%';
+                }
+            });
+        }
+        
+        // Cyber typing animation
+        function cyberTypeWriter() {
+            const texts = [
+                "INITIALIZING NEURAL INTERFACE...",
+                "QUANTUM DEVELOPER ONLINE...",
+                "CYBERNETIC SYSTEMS ACTIVE...",
+                "DIGITAL REALITY ARCHITECT..."
+            ];
+            const element = document.getElementById('typing-text');
+            let textIndex = 0;
+            let charIndex = 0;
+            
+            function type() {
+                if (charIndex < texts[textIndex].length) {
+                    element.textContent += texts[textIndex].charAt(charIndex);
+                    charIndex++;
+                    setTimeout(type, 100);
+                } else {
+                    setTimeout(() => {
+                        element.textContent = '';
+                        charIndex = 0;
+                        textIndex = (textIndex + 1) % texts.length;
+                        setTimeout(type, 500);
+                    }, 2000);
+                }
+            }
+            
+            element.textContent = '';
+            type();
+        }
+        
+        // Cyberpunk Loader
+        function initCyberLoader() {
+            const loader = document.getElementById('cyberLoader');
+            const loadingText = document.getElementById('loadingText');
+            const loadingProgress = document.getElementById('loadingProgress');
+            const loadingPercent = document.getElementById('loadingPercent');
+            
+            const loadingMessages = [
+                "INITIALIZING NEURAL INTERFACE...",
+                "CONNECTING TO QUANTUM NETWORK...",
+                "LOADING CYBERNETIC PROTOCOLS...",
+                "ACTIVATING HOLOGRAPHIC DISPLAY...",
+                "SYNCHRONIZING DATA STREAMS...",
+                "NEURAL LINK ESTABLISHED..."
+            ];
+            
+            let progress = 0;
+            let messageIndex = 0;
+            
+            const loadingInterval = setInterval(() => {
+                progress += Math.random() * 15 + 5;
+                
+                if (progress > 100) progress = 100;
+                
+                loadingProgress.style.width = progress + '%';
+                loadingPercent.textContent = Math.floor(progress) + '%';
+                
+                // Change loading message
+                if (progress > (messageIndex + 1) * 16.67 && messageIndex < loadingMessages.length - 1) {
+                    messageIndex++;
+                    loadingText.textContent = loadingMessages[messageIndex];
+                }
+                
+                if (progress >= 100) {
+                    clearInterval(loadingInterval);
+                    setTimeout(() => {
+                        loader.classList.add('loader-hidden');
+                        setTimeout(() => {
+                            loader.style.display = 'none';
+                        }, 1000);
+                    }, 500);
+                }
+            }, 200);
+        }
+        
+        // Initialize all effects
+        window.addEventListener('load', () => {
+            initCyberLoader();
+            createMatrix();
+            createParticles();
+            createDataStreams();
+            setTimeout(cyberTypeWriter, 3000); // Delay to let loader finish
+            animateSkillBars();
+        });
+        
+        window.addEventListener('scroll', animateSkillBars);
+        
+        // Navigation click handlers
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetId = link.getAttribute('href').substring(1);
+                showSectionLoader(targetId);
+            });
+        });
+        
+        // Resize matrix canvas
+        window.addEventListener('resize', () => {
+            const canvas = document.getElementById('matrix');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97fec4826279bc46',t:'MTc1ODAwODk3MS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
